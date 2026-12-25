@@ -2,6 +2,42 @@
 
 This file describes the different changes performed at each update ! This does not contain an exhaustive list of all modifications, as they are often minor, and do not impact the general function signatures. This file aims at giving a higher level overview of major updates or API / code structure modifications :smile:
 
+## [v1.2.0] - 25/12/2026 - Christmas update ! :yum:
+
+A new main project for Christmas : [companion](https://github.com/yui-mhcp/companion) ! The other projects are bumped to `v1.2.0`, and become read-only copies of it. As for the previous releases, each repository keeps its own detailed changelog — this entry summarizes the main changes :smile:
+
+### Major updates
+
+- **Companion** : the new [companion](https://github.com/yui-mhcp/companion) project (`v0.1.0`) allows you to create your own AI companion, on your own machine : a persona, a memory and a web interface, with a single command ! Its [quickstart guide](https://github.com/yui-mhcp/companion/blob/main/QUICKSTART.md) only requires `python` and `llama.cpp`
+- **Repositories** : [companion](https://github.com/yui-mhcp/companion) contains the complete codebase, and is now the only repository receiving issues and pull requests. The other ones are specialized copies, with their own documentation, notebooks and learning resources
+- **llama.cpp** : the new `llama_cpp` runtime supports quantized (`GGUF`) language and embedding models, without CUDA toolkit, `torch` nor `tensorflow`
+- **Runtimes** :
+    - **[BREAKING CHANGE]** The runtimes have moved from `utils/keras/runtimes` to a new `runtimes` module, at the root of the projects. They have been removed from [data_processing](https://github.com/yui-mhcp/data_processing)
+    - **[BREAKING CHANGE]** The legacy TensorRT-LLM engines have been removed (`runtime = 'trt_llm'`) : use the `LLM API` instead (`runtime = 'trt_llm_api'`)
+    - The `LLM API` is now tested with `tensorrt_llm 1.4.0rc6`
+- **Language models** ([language_models](https://github.com/yui-mhcp/language_models)) :
+    - **[EXPERIMENTAL]** New skills : small python functions offered to the model as tools, run in an isolated process
+    - **[EXPERIMENTAL]** New inner conversations : a tool can open a side conversation to work on a task with the user
+    - **[EXPERIMENTAL]** Reworked memory cards, new document library, and memories shared between conversations
+    - The `Mistral3` multimodal model is back
+    - **[BREAKING CHANGE]** The `llm_tool`, `openweathermap_tool` and `rag_tool` example tools have been removed
+    - **[BREAKING CHANGE]** `Conversation.documents` has been removed : the documents have to be given to each turn
+
+### Minor updates
+
+- New `Tokenizer.escape_special_tokens`, `SizedLRUCache` and `hash_text` utilities ([data_processing](https://github.com/yui-mhcp/data_processing))
+- The obsolete `docker` files of the [STT](https://github.com/yui-mhcp/speech_to_text) project have been removed
+- The [installation guide](INSTALLATION.md) has been updated, with a new `llama.cpp` section
+
+### Bugs fixed
+
+- The words cut at the end of a line are correctly joined in the pdf parser
+- A failed request does not block its consumer forever anymore in the `StreamRequestManager`
+- The saving of the predictions works again in the [detection](https://github.com/yui-mhcp/detection) project, as well as the download of the `YOLOv2` weights
+- `load_image` does not require `tensorflow` anymore
+
+The per-project details live in their own changelogs : [companion](https://github.com/yui-mhcp/companion/blob/main/CHANGELOG.md), [data_processing](https://github.com/yui-mhcp/data_processing/blob/main/CHANGELOG.md), [base_dl_project](https://github.com/yui-mhcp/base_dl_project/blob/main/CHANGELOG.md), [detection](https://github.com/yui-mhcp/detection/blob/main/CHANGELOG.md), [encoders](https://github.com/yui-mhcp/encoders/blob/main/CHANGELOG.md), [language_models](https://github.com/yui-mhcp/language_models/blob/main/CHANGELOG.md), [ocr](https://github.com/yui-mhcp/ocr/blob/main/CHANGELOG.md), [speech_to_text](https://github.com/yui-mhcp/speech_to_text/blob/main/CHANGELOG.md) and [text_to_speech](https://github.com/yui-mhcp/text_to_speech/blob/main/CHANGELOG.md).
+
 ## [v1.1.0] - 01/11/2026 - November update ! :yum:
 
 Every project is bumped to `v1.1.0` ! This release brings the TensorRT-LLM `LLM API` to the whole ecosystem, a working `YOLO` training, `transformers 5` support and a major update of the [LLM](https://github.com/yui-mhcp/language_models) project. As for `v1.0.0`, each repository keeps its own detailed changelog — this entry summarizes the main changes :smile:

@@ -9,18 +9,21 @@
 
 Welcome to my GitHub profile! The objective of my projects is to make Deep Learning more accessible, and provide real-world examples to enhance education and research in the field! :yum:
 
-The goal is to aggregate a wide range of Deep Learning topics in one place with a common abstraction, making it easier for you to dive into this fascinating field. Each repository not only focuses on a specific area of Deep Learning, but also includes links to tutorials and reference papers. These resources are carefully selected to help you grasp both the practical and theoretical aspects of Deep Learning, which can sometimes be challenging to find.
+The goal is to aggregate a wide range of Deep Learning topics in one place with a common abstraction, making it easier for you to dive into this fascinating field. The main project is [companion](https://github.com/yui-mhcp/companion) : your own AI companion, with its personality and its memory, running on your own machine ! :yum: It contains the complete codebase, while the other repositories are read-only copies of it, each specialized in a single domain. Each repository not only focuses on a specific area of Deep Learning, but also includes links to tutorials and reference papers. These resources are carefully selected to help you grasp both the practical and theoretical aspects of Deep Learning, which can sometimes be challenging to find.
 
-## Latest release : `v1.1.0` (01/11/2026) :yum:
+## Latest release : `v1.2.0` (25/12/2026) - Christmas update ! :yum:
 
-- The TensorRT-LLM `LLM API` is supported by the [LLM](https://github.com/yui-mhcp/language_models) and [STT](https://github.com/yui-mhcp/speech_to_text) projects : `huggingface` checkpoints are loaded directly, without any engine build step !
-- New `Qwen 3.5` / `3.8` support, conversations with sessions, native + python tool calling and an experimental memory layer in the [LLM](https://github.com/yui-mhcp/language_models) project
-- Data augmentation and an end-to-end `YOLO` training example in the [detection](https://github.com/yui-mhcp/detection) project
-- `transformers 5` support of the `Tokenizer`, and many new tests
+- New main project : [companion](https://github.com/yui-mhcp/companion) (`v0.1.0`) ! Create your own AI companion, that remembers what you tell it, and talk to it from your browser
+- New `llama.cpp` runtime : the [LLM](https://github.com/yui-mhcp/language_models) and the [text encoders](https://github.com/yui-mhcp/encoders) run on smaller GPUs, without CUDA toolkit, `torch` nor `tensorflow`
+- New skills and inner conversations, and a reworked memory in the [LLM](https://github.com/yui-mhcp/language_models) project (experimental)
+- The runtimes now have their own `runtimes` module, in every model project
 
-Check the [CHANGELOG](CHANGELOG.md) for the full list of changes, and the [installation guide](INSTALLATION.md) to set up the shared GPU environment !
+Check the [CHANGELOG](CHANGELOG.md) for the full list of changes, and the [installation guide](INSTALLATION.md) to set up the shared GPU environment (or the [quickstart guide](https://github.com/yui-mhcp/companion/blob/main/QUICKSTART.md) to simply try `companion`) !
 
 ## Covered topics
+
+Main project:
+- [x] [Companion](https://github.com/yui-mhcp/companion) (the complete codebase)
 
 Currently developed topics: 
 - [x] [Object/text detection](https://github.com/yui-mhcp/detection)
@@ -40,6 +43,7 @@ Additional utilities:
 - [x] [Multi-threading framework](https://github.com/yui-mhcp/data_processing)
 
 Practical use cases:
+- [x] [Your own AI companion](https://github.com/yui-mhcp/companion): a local LLM with a personality, a memory and a web interface
 - [x] [Speaker Verification (SV)](https://github.com/yui-mhcp/encoders) (WIP : still being converted to keras 3)
 - [x] [Information Retrieval (IR)](https://github.com/yui-mhcp/encoders)
 - [x] [Keyword search in audios / videos](https://github.com/yui-mhcp/speech_to_text): tolerant search through the partial alignment of the transcription
@@ -47,7 +51,7 @@ Practical use cases:
 - [x] [Object detection training](https://github.com/yui-mhcp/detection): end-to-end `YOLOv2` training on a custom dataset
 - [x] [Optical Character Recognition (OCR)](https://github.com/yui-mhcp/ocr): this project allows to detect text in an image, and performs OCR on the detected text
 
-All topics are released in separate repositories to make it easier to learn / experiment with dedicated code and resources.
+All topics are released in separate repositories to make it easier to learn / experiment with dedicated code and resources. These repositories are updated at each release, and the contributions are welcome in [companion](https://github.com/yui-mhcp/companion) ! :smile:
 
 
 ## Contacts and licence
@@ -67,7 +71,7 @@ For more information about the AGPL-3.0 license, please visit [the official webs
 If you find this project useful in your work, please add this citation to give it more visibility! :yum:
 
 ```
-@misc{yui-mhcp
+@misc{yui-mhcp,
     author  = {yui},
     title   = {A Deep Learning projects centralization},
     year    = {2021},
