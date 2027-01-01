@@ -2,6 +2,33 @@
 
 This file describes the different changes performed at each update ! This does not contain an exhaustive list of all modifications, as they are often minor, and do not impact the general function signatures. This file aims at giving a higher level overview of major updates or API / code structure modifications :smile:
 
+## [v1.3.0] - 01/01/2027 - New Year update ! :yum:
+
+A new year, a new face for [companion](https://github.com/yui-mhcp/companion) (`v0.2.0`), and pretrained models that are finally easy to use ! The other projects are bumped to `v1.3.0`. As for the previous releases, each repository keeps its own detailed changelog — this entry summarizes the main changes :smile:
+
+### Major updates
+
+- **Companion** ([companion](https://github.com/yui-mhcp/companion)) :
+    - `Rin`, the example companion, now has a 3D avatar ! :yum: You can also use your own `VRM` model
+    - Windows is now supported : the [quickstart guide](https://github.com/yui-mhcp/companion/blob/main/QUICKSTART.md) gives all the commands
+    - The memory is now measured, on 50 questions of `LongMemEval` : see [the results](https://github.com/yui-mhcp/companion#does-she-really-remember-)
+- **Pretrained models** : the main models of the [TTS](https://github.com/yui-mhcp/text_to_speech), [OCR](https://github.com/yui-mhcp/ocr), [detection](https://github.com/yui-mhcp/detection) and [encoders](https://github.com/yui-mhcp/encoders) projects are now published on [Hugging Face](https://huggingface.co/yui-mhcp), and automatically downloaded at their first use ! The Google Drive links are now considered as legacy
+- **Speaker verification** : the `AudioEncoder` is back, converted to `keras 3`, with its pretrained weights and an updated notebook ([encoders](https://github.com/yui-mhcp/encoders))
+- **Faces detection** : the `yolo_faces` model is back too, converted to `keras 3` ([detection](https://github.com/yui-mhcp/detection))
+- **[EXPERIMENTAL]** **Memory cards** : new reorganizer and compact index, both disabled by default ([language_models](https://github.com/yui-mhcp/language_models))
+
+### Minor updates
+
+- The `llama_cpp` runtime can report the progress of the download and of the loading of its model
+- The evaluation harness now measures each request of the runtime, e.g. the time to the first token ([language_models](https://github.com/yui-mhcp/language_models))
+
+### Bugs fixed
+
+- A failed conversion of a `tensorflow` checkpoint now raises an error, instead of saving a randomly initialized model
+- The `euclidian` distance is now correct for (almost) identical vectors, instead of being `nan`
+
+The per-project details live in their own changelogs : [companion](https://github.com/yui-mhcp/companion/blob/main/CHANGELOG.md), [data_processing](https://github.com/yui-mhcp/data_processing/blob/main/CHANGELOG.md), [base_dl_project](https://github.com/yui-mhcp/base_dl_project/blob/main/CHANGELOG.md), [detection](https://github.com/yui-mhcp/detection/blob/main/CHANGELOG.md), [encoders](https://github.com/yui-mhcp/encoders/blob/main/CHANGELOG.md), [language_models](https://github.com/yui-mhcp/language_models/blob/main/CHANGELOG.md), [ocr](https://github.com/yui-mhcp/ocr/blob/main/CHANGELOG.md), [speech_to_text](https://github.com/yui-mhcp/speech_to_text/blob/main/CHANGELOG.md) and [text_to_speech](https://github.com/yui-mhcp/text_to_speech/blob/main/CHANGELOG.md).
+
 ## [v1.2.0] - 25/12/2026 - Christmas update ! :yum:
 
 A new main project for Christmas : [companion](https://github.com/yui-mhcp/companion) ! The other projects are bumped to `v1.2.0`, and become read-only copies of it. As for the previous releases, each repository keeps its own detailed changelog — this entry summarizes the main changes :smile:
